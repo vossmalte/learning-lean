@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>01 · A proof you can apply — Exploring Lean</title>
+    <link rel="stylesheet" href="../assets/course.css" />
+    <script src="../assets/quiz.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Course navigation">
+        <a href="../LEARNING-PATH.md">Learning path</a
+        ><a href="../reference/implication-and-proof-terms.html"
+          >Proof-term reference</a
+        ><a href="#practice">Jump to practice</a>
+      </nav>
+      <header>
+        <div class="eyebrow">Exploring Lean · Lesson 01</div>
+        <h1>A proof you can apply</h1>
+        <p class="lede">
+          You already know how to compose functions. Today, make that same idea
+          into a mathematical proof.
+        </p>
+        <p class="meta">
+          15–20 minutes · No installation · One win: construct and explain a
+          proof of an implication.
+        </p>
+      </header>
+
+      <section aria-labelledby="connection">
+        <h2 id="connection">1. Give a proof a name</h2>
+        <p>
+          In Lean, <code>P : Prop</code> says that <code>P</code> is a
+          proposition. If <code>hp : P</code>, then <code>hp</code> is a proof
+          of that proposition. An assumption can supply such a proof within a
+          larger proof.
+        </p>
+        <p>
+          Here is the interesting connection: a proof <code>f : P → Q</code> is
+          a function that takes a proof of <code>P</code> and returns a proof of
+          <code>Q</code>. So <code>f hp</code> is a proof of <code>Q</code>.
+          This is Lean's
+          <a
+            href="https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/#propositions-as-types"
+            >propositions-as-types interpretation</a
+          >
+          of implication.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Lean notation</th>
+              <th scope="col">Read it as</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>P : Prop</code></td>
+              <td>P is a proposition.</td>
+            </tr>
+            <tr>
+              <td><code>hp : P</code></td>
+              <td>hp is a proof of P.</td>
+            </tr>
+            <tr>
+              <td><code>f : P → Q</code></td>
+              <td>f transforms a proof of P into a proof of Q.</td>
+            </tr>
+            <tr>
+              <td><code>f hp : Q</code></td>
+              <td>Applying f to hp gives a proof of Q.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          This gives your curiosity a concrete experiment: use ordinary function
+          application to build something Lean recognizes as a proof.
+        </p>
+      </section>
+
+      <section aria-labelledby="compose">
+        <h2 id="compose">2. Connect two implications</h2>
+        <p>
+          Suppose we have <code>f : P → Q</code> and <code>g : Q → R</code>. To
+          prove <code>P → R</code>, accept a proof <code>hp : P</code>, use
+          <code>f</code> to get a proof of <code>Q</code>, then use
+          <code>g</code> to get a proof of <code>R</code>.
+        </p>
+        <div
+          class="flow"
+          aria-label="hp has type P; f hp has type Q; g (f hp) has type R"
+        >
+          <span><code>hp</code><small>proof of P</small></span
+          ><span aria-hidden="true">→</span
+          ><span><code>f hp</code><small>proof of Q</small></span
+          ><span aria-hidden="true">→</span
+          ><span><code>g (f hp)</code><small>proof of R</small></span>
+        </div>
+        <p>
+          Lean writes an anonymous function as <code>fun hp =&gt; ...</code>,
+          much like Haskell's <code>\hp -&gt; ...</code>. Here is the complete
+          proof:
+        </p>
+        <pre><code>example (P Q R : Prop) (f : P → Q) (g : Q → R) : P → R :=
+  fun hp =&gt; g (f hp)</code></pre>
+        <p>
+          <code>example</code> asks Lean to check an unnamed result. The
+          parenthesized declarations give the propositions and hypotheses;
+          <code>: P → R</code> is the result to prove; the expression after
+          <code>:=</code> is its proof.
+          <a
+            href="https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/#working-with-propositions-as-types"
+            >Source and further examples.</a
+          >
+        </p>
+        <p>
+          The names changed from the diagnostic: there, <code>f</code> was the
+          outer function; here, <code>g</code> is. Follow their types, not their
+          names.
+        </p>
+        <aside class="note">
+          <strong>A notation detail worth catching early.</strong> Your informal
+          implication chain makes sense as a sequence of steps. In Lean,
+          however, <code>P → Q → R</code> means <code>P → (Q → R)</code>: given
+          proofs of P and Q, produce a proof of R. It does not assert the two
+          links <code>P → Q</code> and <code>Q → R</code>.
+          <a
+            href="https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/#propositional-logic"
+            >Arrow notation source.</a
+          >
+        </aside>
+      </section>
+
+      <section id="practice" aria-labelledby="practice-title">
+        <h2 id="practice-title">3. Follow the types yourself</h2>
+        <p>
+          Use <code>hp : P</code>, <code>f : P → Q</code>, and
+          <code>g : Q → R</code>. Explain your choice before checking.
+        </p>
+        <noscript
+          ><p>
+            Enable JavaScript for immediate choice feedback, or use the
+            reference to check your answers after attempting both questions.
+          </p></noscript
+        >
+        <form data-quiz data-answer="q">
+          <fieldset>
+            <legend>1. What is the type of f hp?</legend>
+            <label
+              ><input
+                type="radio"
+                name="type"
+                value="p"
+                data-feedback="P is the input type of f. Look at what f returns."
+              /><code>P</code></label
+            >
+            <label
+              ><input
+                type="radio"
+                name="type"
+                value="q"
+                data-feedback="f consumes a proof of P and returns a proof of Q."
+              /><code>Q</code></label
+            >
+            <label
+              ><input
+                type="radio"
+                name="type"
+                value="r"
+                data-feedback="Reaching R needs a further application of g."
+              /><code>R</code></label
+            >
+          </fieldset>
+          <button type="submit">Check reasoning</button>
+          <p
+            class="feedback"
+            data-feedback
+            role="status"
+            aria-live="polite"
+          ></p>
+        </form>
+        <form data-quiz data-answer="gf">
+          <fieldset>
+            <legend>2. Which expression supplies a proof of R?</legend>
+            <label
+              ><input
+                type="radio"
+                name="term"
+                value="gf"
+                data-feedback="The inner f hp has type Q, exactly the input g needs."
+              /><code>g (f hp)</code></label
+            >
+            <label
+              ><input
+                type="radio"
+                name="term"
+                value="fg"
+                data-feedback="The inner g hp fails: g expects Q, but hp has type P."
+              /><code>f (g hp)</code></label
+            >
+            <label
+              ><input
+                type="radio"
+                name="term"
+                value="gg"
+                data-feedback="The inner g hp already fails: you have not supplied a proof of Q."
+              /><code>g (g hp)</code></label
+            >
+          </fieldset>
+          <button type="submit">Check reasoning</button>
+          <p
+            class="feedback"
+            data-feedback
+            role="status"
+            aria-live="polite"
+          ></p>
+        </form>
+        <p class="meta">
+          These quizzes check the listed choices, not arbitrary Lean code.
+          Responses stay on this page and are not sent to your teacher.
+        </p>
+      </section>
+
+      <section aria-labelledby="experiment">
+        <h2 id="experiment">4. Ask Lean itself</h2>
+        <ol>
+          <li>
+            Open the
+            <a href="https://live.lean-lang.org/" target="_blank" rel="noopener"
+              >official Lean playground</a
+            >
+            and paste the complete <code>example</code> from section 2 into its
+            editor. Wait for checking to finish. This example needs no imports.
+          </li>
+          <li>
+            Check that no errors are reported for it. Then replace
+            <code>g (f hp)</code> with <code>f (g hp)</code>.
+          </li>
+          <li>
+            Predict which application fails, then inspect Lean's error. Restore
+            the valid version.
+          </li>
+        </ol>
+        <p>
+          Success means you can explain both why the original type-checks and
+          why the altered version fails. If the playground does not load, send
+          your reasoning here and we can continue while sorting out setup.
+        </p>
+      </section>
+
+      <section aria-labelledby="exit">
+        <h2 id="exit">5. Close the example; rebuild the idea</h2>
+        <p>
+          Without looking above, fill the hole below. The function names and
+          their order have changed.
+        </p>
+        <pre><code>example (A B C : Prop) (u : B → C) (v : A → B) : A → C :=
+  fun ha =&gt; ?_</code></pre>
+        <p>
+          <code>?_</code> marks the expression still to supply. Replace it with
+          your proof expression, then explain the type of its inner expression.
+          Send both to the agent, along with any confusing part of the lesson.
+        </p>
+        <details>
+          <summary>Hint, after trying</summary>
+          <p>
+            Start with <code>ha : A</code>. Which of <code>u</code> and
+            <code>v</code> accepts A? Which accepts the result?
+          </p>
+        </details>
+        <details>
+          <summary>Worked answer, after your attempt</summary>
+          <pre><code>fun ha =&gt; u (v ha)</code></pre>
+          <p>
+            <code>v ha : B</code>, so <code>u (v ha) : C</code>. Accepting
+            <code>ha : A</code> makes the whole function a proof of
+            <code>A → C</code>. If you needed the reveal, try again next block
+            with renamed variables before considering the skill established.
+          </p>
+        </details>
+        <p class="note">
+          Next week: before opening your notes, reconstruct this proof with new
+          letters. Today’s success is the starting point; delayed recall will
+          tell us what stuck.
+        </p>
+      </section>
+
+      <footer>
+        <p>
+          <strong>Primary reading:</strong>
+          <a
+            href="https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/#working-with-propositions-as-types"
+            >Theorem Proving in Lean 4, §3.2</a
+          >. Read the first function-shaped proof and the composition example;
+          you can leave the rest for later.
+        </p>
+        <p>
+          Keep the
+          <a href="../reference/implication-and-proof-terms.html"
+            >one-page reference</a
+          >. Next planned lesson: the same proof using a goal display,
+          <code>intro</code>, and <code>exact</code>; see the
+          <a href="../LEARNING-PATH.md">learning path</a>. Ask the agent
+          follow-up questions whenever a notation or step feels unclear.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

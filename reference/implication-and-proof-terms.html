@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Implication and proof terms · Lean reference</title>
+    <link rel="stylesheet" href="../assets/course.css" />
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Course navigation">
+        <a href="../lessons/0001-a-proof-you-can-apply.html">Lesson 01</a
+        ><a href="../LEARNING-PATH.md">Learning path</a>
+      </nav>
+      <div class="eyebrow">Exploring Lean · Desk reference 01</div>
+      <h1>Implication &amp; proof terms</h1>
+      <p class="meta">
+        A quick reference for lesson 01. Reading this sheet does not mark these
+        skills as mastered.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Notation</th>
+            <th scope="col">Meaning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>P : Prop</code></td>
+            <td>P is a proposition.</td>
+          </tr>
+          <tr>
+            <td><code>hp : P</code></td>
+            <td>hp is a proof term for P.</td>
+          </tr>
+          <tr>
+            <td><code>f : P → Q</code></td>
+            <td>f maps a proof of P to a proof of Q.</td>
+          </tr>
+          <tr>
+            <td><code>f hp</code></td>
+            <td>Apply f to hp; the result has type Q.</td>
+          </tr>
+          <tr>
+            <td><code>fun hp =&gt; body</code></td>
+            <td>Accept an input named hp, then return body.</td>
+          </tr>
+          <tr>
+            <td><code>example … : P := proof</code></td>
+            <td>Ask Lean to check an unnamed proof of P.</td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>Two moves</h2>
+      <p>
+        <strong>Use an implication:</strong> combine <code>f : P → Q</code> with
+        <code>hp : P</code> to obtain <code>f hp : Q</code>.
+      </p>
+      <p>
+        <strong>Prove an implication:</strong> accept <code>hp : P</code>,
+        construct <code>body : Q</code>, and return
+        <code>fun hp =&gt; body</code>, of type <code>P → Q</code>.
+      </p>
+      <h2>Composition</h2>
+      <pre><code>example (P Q R : Prop) (f : P → Q) (g : Q → R) : P → R :=
+  fun hp =&gt; g (f hp)</code></pre>
+      <p>
+        Read inside out: <code>hp : P</code> → <code>f hp : Q</code> →
+        <code>g (f hp) : R</code>. Function names carry no logical meaning;
+        their types determine where they fit.
+      </p>
+      <h2>Notation to watch</h2>
+      <p>
+        <code>P → Q → R</code> means <code>P → (Q → R)</code>. It takes a proof
+        of P, then a proof of Q, and returns a proof of R. It does not assert
+        two successive implications.
+      </p>
+      <p>
+        ASCII <code>-&gt;</code> can replace <code>→</code>. Lean's
+        <code>fun x =&gt; ...</code> corresponds to Haskell's
+        <code>\x -&gt; ...</code>.
+      </p>
+      <footer>
+        <p>
+          Source:
+          <a
+            href="https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/"
+            >Theorem Proving in Lean 4, §§3.1–3.3</a
+          >. Return to
+          <a href="../lessons/0001-a-proof-you-can-apply.html#practice"
+            >lesson practice</a
+          >
+          for feedback.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

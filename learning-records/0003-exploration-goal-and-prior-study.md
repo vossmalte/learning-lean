@@ -1,0 +1,3 @@
+# Curiosity-led exploration with rusty prerequisites
+
+The learner wants to explore Lean out of curiosity, reports strong prior study of linear algebra and analysis and basic study of several other mathematical subjects, and last wrote a proof about four years ago. They request that Haskell knowledge be treated as minimal, have no proof-assistant experience, and prefer one four-hour block per week. Use familiar mathematics as motivation, refresh proof construction and programming just in time, and assess retention at the next weekly block. The initial mission is recorded in [MISSION.md](../MISSION.md).
